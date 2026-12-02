@@ -1,8 +1,8 @@
 ---
 title: Modular Terraform Remote State and Locking Pattern
 category: terraform
+published: 2026-12-02
 ---
-
 # Modular Terraform Remote State and Locking Pattern
 
 Standardize multi-environment AWS Terraform roots (`dev`, `staging`, `prod`) with encrypted S3 state and lock enforcement.

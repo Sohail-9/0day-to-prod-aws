@@ -8,7 +8,7 @@ _Generated on 2026-12-02 across 67 active public repositories._
 
 | Rank | Repository | Score | Language | Stars | Actionable Gaps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [github-devops-ops](https://github.com/Sohail-9/github-devops-ops) | **85/100** | Python | 0 | missing license |
+| 1 | [0day-to-prod-aws](https://github.com/Sohail-9/0day-to-prod-aws) | **85/100** | Python | 0 | missing license |
 | 2 | [ai-agents](https://github.com/Sohail-9/ai-agents) | **55/100** | TypeScript | 0 | missing topics, no Cloud/DevOps keywords in name/description/topics |
 | 3 | [memgraph](https://github.com/Sohail-9/memgraph) | **55/100** | TypeScript | 0 | missing topics, no Cloud/DevOps keywords in name/description/topics |
 | 4 | [TraceFox](https://github.com/Sohail-9/TraceFox) | **50/100** | Python | 0 | missing topics, missing license |
@@ -21,7 +21,7 @@ Repositories with missing metadata or low Cloud/DevOps signal (67 total):
 
 | Repository | Score | Fork | Gaps |
 | :--- | :--- | :--- | :--- |
-| [github-devops-ops](https://github.com/Sohail-9/github-devops-ops) | 85/100 | No | missing license |
+| [0day-to-prod-aws](https://github.com/Sohail-9/0day-to-prod-aws) | 85/100 | No | missing license |
 | [ai-agents](https://github.com/Sohail-9/ai-agents) | 55/100 | No | missing topics, no Cloud/DevOps keywords in name/description/topics |
 | [memgraph](https://github.com/Sohail-9/memgraph) | 55/100 | No | missing topics, no Cloud/DevOps keywords in name/description/topics |
 | [TraceFox](https://github.com/Sohail-9/TraceFox) | 50/100 | No | missing topics, missing license |
