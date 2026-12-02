@@ -1,6 +1,6 @@
 # GitHub Portfolio Audit for @Sohail-9
 
-_Generated on 2026-12-03 across 65 active public repositories._
+_Generated on 2026-12-02 across 67 active public repositories._
 
 ## Top 6 Recommended Pinned Repositories
 
@@ -8,23 +8,25 @@ _Generated on 2026-12-03 across 65 active public repositories._
 
 | Rank | Repository | Score | Language | Stars | Actionable Gaps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [ai-agents](https://github.com/Sohail-9/ai-agents) | **55/100** | TypeScript | 0 | missing topics, no Cloud/DevOps keywords in name/description/topics |
-| 2 | [memgraph](https://github.com/Sohail-9/memgraph) | **55/100** | TypeScript | 0 | missing topics, no Cloud/DevOps keywords in name/description/topics |
-| 3 | [TraceFox](https://github.com/Sohail-9/TraceFox) | **50/100** | Python | 0 | missing topics, missing license |
-| 4 | [backend-scaling](https://github.com/Sohail-9/backend-scaling) | **50/100** | — | 0 | missing topics, missing license |
-| 5 | [Rust](https://github.com/Sohail-9/Rust) | **45/100** | Rust | 0 | short description, missing topics, missing license, no Cloud/DevOps keywords in name/description/topics |
-| 6 | [WeatherApp](https://github.com/Sohail-9/WeatherApp) | **45/100** | JavaScript | 0 | short description, missing topics, missing license, no Cloud/DevOps keywords in name/description/topics |
+| 1 | [github-devops-ops](https://github.com/Sohail-9/github-devops-ops) | **85/100** | Python | 0 | missing license |
+| 2 | [ai-agents](https://github.com/Sohail-9/ai-agents) | **55/100** | TypeScript | 0 | missing topics, no Cloud/DevOps keywords in name/description/topics |
+| 3 | [memgraph](https://github.com/Sohail-9/memgraph) | **55/100** | TypeScript | 0 | missing topics, no Cloud/DevOps keywords in name/description/topics |
+| 4 | [TraceFox](https://github.com/Sohail-9/TraceFox) | **50/100** | Python | 0 | missing topics, missing license |
+| 5 | [backend-scaling](https://github.com/Sohail-9/backend-scaling) | **50/100** | — | 0 | missing topics, missing license |
+| 6 | [Sohail-9](https://github.com/Sohail-9/Sohail-9) | **45/100** | — | 0 | short description, missing topics, missing license, no Cloud/DevOps keywords in name/description/topics |
 
 ## Repository Hygiene Backlog
 
-Repositories with missing metadata or low Cloud/DevOps signal (65 total):
+Repositories with missing metadata or low Cloud/DevOps signal (67 total):
 
 | Repository | Score | Fork | Gaps |
 | :--- | :--- | :--- | :--- |
+| [github-devops-ops](https://github.com/Sohail-9/github-devops-ops) | 85/100 | No | missing license |
 | [ai-agents](https://github.com/Sohail-9/ai-agents) | 55/100 | No | missing topics, no Cloud/DevOps keywords in name/description/topics |
 | [memgraph](https://github.com/Sohail-9/memgraph) | 55/100 | No | missing topics, no Cloud/DevOps keywords in name/description/topics |
 | [TraceFox](https://github.com/Sohail-9/TraceFox) | 50/100 | No | missing topics, missing license |
 | [backend-scaling](https://github.com/Sohail-9/backend-scaling) | 50/100 | No | missing topics, missing license |
+| [Sohail-9](https://github.com/Sohail-9/Sohail-9) | 45/100 | No | short description, missing topics, missing license, no Cloud/DevOps keywords in name/description/topics |
 | [Rust](https://github.com/Sohail-9/Rust) | 45/100 | No | short description, missing topics, missing license, no Cloud/DevOps keywords in name/description/topics |
 | [WeatherApp](https://github.com/Sohail-9/WeatherApp) | 45/100 | No | short description, missing topics, missing license, no Cloud/DevOps keywords in name/description/topics |
 | [aws-devops-zero-to-hero](https://github.com/Sohail-9/aws-devops-zero-to-hero) | 40/100 | Yes | forked repo (prefer original projects for pins), missing topics |
@@ -39,5 +41,3 @@ Repositories with missing metadata or low Cloud/DevOps signal (65 total):
 | [screenpipe](https://github.com/Sohail-9/screenpipe) | 30/100 | Yes | forked repo (prefer original projects for pins), missing topics, no Cloud/DevOps keywords in name/description/topics |
 | [rea](https://github.com/Sohail-9/rea) | 30/100 | Yes | forked repo (prefer original projects for pins), missing topics, no Cloud/DevOps keywords in name/description/topics |
 | [brag](https://github.com/Sohail-9/brag) | 30/100 | Yes | forked repo (prefer original projects for pins), missing topics, no Cloud/DevOps keywords in name/description/topics |
-| [deepseek-harness](https://github.com/Sohail-9/deepseek-harness) | 30/100 | Yes | forked repo (prefer original projects for pins), missing topics, no Cloud/DevOps keywords in name/description/topics |
-| [prime-agent](https://github.com/Sohail-9/prime-agent) | 30/100 | Yes | forked repo (prefer original projects for pins), missing topics, no Cloud/DevOps keywords in name/description/topics |

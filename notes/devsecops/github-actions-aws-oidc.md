@@ -1,8 +1,8 @@
 ---
 title: Keyless AWS Authentication in GitHub Actions via OIDC
 category: devsecops
+published: 2026-12-02
 ---
-
 # Keyless AWS Authentication in GitHub Actions via OIDC
 
 Eliminate long-lived `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` secrets by federating GitHub Actions with AWS IAM OIDC.
