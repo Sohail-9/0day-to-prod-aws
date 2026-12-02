@@ -28,7 +28,7 @@ def replace_section(content: str, marker: str, replacement: str) -> str:
 def build_notes_block(
     notes_dir: Path = NOTES_DIR,
     limit: int = 5,
-    notes_repo: str = "Sohail-9/cloudcraft-runbooks",
+    notes_repo: str = "Sohail-9/0day-to-prod-aws",
 ) -> str:
     """Format the latest published Cloud & DevOps notes as Markdown bullets."""
     items: list[tuple[str, str, str]] = []
@@ -79,7 +79,7 @@ def update_profile(username: str, profile_path: Path = PROFILE_PATH) -> None:
     """Refresh PROFILE_README.md dynamic sections in place."""
     config = load_config()
     text = profile_path.read_text(encoding="utf-8")
-    notes_repo = config.get("notes_repo", f"{username}/cloudcraft-runbooks")
+    notes_repo = config.get("notes_repo", f"{username}/0day-to-prod-aws")
     notes_md = build_notes_block(notes_repo=notes_repo)
     portfolio_md = build_portfolio_block(username, config.get("devops_keywords", []))
 
