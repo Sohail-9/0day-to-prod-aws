@@ -1,8 +1,8 @@
 ---
 title: ECS Fargate Deployment Circuit Breaker and Rollback
 category: aws
+published: 2026-12-02
 ---
-
 # ECS Fargate Deployment Circuit Breaker and Rollback
 
 Prevent broken container releases from stalling ECS/Fargate services by enabling the native deployment circuit breaker.
