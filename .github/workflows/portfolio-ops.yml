@@ -1,0 +1,83 @@
+name: Portfolio Ops
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+    inputs:
+      force_publish:
+        description: "Bypass natural skip probability and publish next note"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  portfolio-ops:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Apply natural schedule jitter
+        if: github.event_name == 'schedule'
+        run: |
+          JITTER=$((RANDOM % 1500))
+          echo "Sleeping ${JITTER}s for natural commit timing..."
+          sleep "$JITTER"
+
+      - name: Publish next Cloud/DevOps note from backlog
+        id: publish
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force_publish }}" = "true" ]; then
+            python3 scripts/publish_from_backlog.py
+          else
+            python3 scripts/publish_from_backlog.py --natural-jitter
+          fi
+
+      - name: Audit public repositories & recommend pins
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/audit_repos.py
+
+      - name: Refresh PROFILE_README.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update_profile.py
+
+      - name: Commit and push updates
+        run: |
+          git config user.name "Sohail-9"
+          git config user.email "Sohail-9@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          MSG="${{ steps.publish.outputs.commit_message }}"
+          if [ -z "$MSG" ]; then
+            MSG="chore(portfolio): refresh profile snapshot and repo audit"
+          fi
+          git commit -m "$MSG"
+          git push
+
+      - name: Sync PROFILE_README.md to Sohail-9/Sohail-9 (optional)
+        if: secrets.PROFILE_SYNC_TOKEN != ''
+        env:
+          SYNC_TOKEN: ${{ secrets.PROFILE_SYNC_TOKEN }}
+        run: |
+          git clone "https://x-access-token:${SYNC_TOKEN}@github.com/Sohail-9/Sohail-9.git" /tmp/profile-repo
+          cp PROFILE_README.md /tmp/profile-repo/README.md
+          cd /tmp/profile-repo
+          git config user.name "Sohail-9"
+          git config user.email "Sohail-9@users.noreply.github.com"
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "docs(profile): sync Cloud & DevOps portfolio README"
+            git push
+          fi
+

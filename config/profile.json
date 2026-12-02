@@ -1,0 +1,32 @@
+{
+  "username": "Sohail-9",
+  "profile_repo": "Sohail-9/Sohail-9",
+  "skip_probability": 0.15,
+  "max_jitter_minutes": 45,
+  "pin_count": 6,
+  "devops_keywords": [
+    "aws",
+    "terraform",
+    "kubernetes",
+    "eks",
+    "ecs",
+    "fargate",
+    "docker",
+    "helm",
+    "ci",
+    "cd",
+    "github-actions",
+    "devops",
+    "devsecops",
+    "cloud",
+    "cloudflare",
+    "prometheus",
+    "grafana",
+    "deploy",
+    "infra",
+    "iac",
+    "backend",
+    "trivy"
+  ]
+}
+
