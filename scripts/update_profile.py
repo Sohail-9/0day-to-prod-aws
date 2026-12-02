@@ -68,7 +68,7 @@ def build_portfolio_block(username: str, keywords: list[str]) -> str:
     today = dt.date.today().isoformat()
     lines = [
         f"- **Public Original Repositories:** {len(repos)} ({len(devops_repos)} Cloud/DevOps focused) · **Total Stars:** {total_stars}",
-        f"- **Last Synced:** `{today}` via `github-devops-ops`",
+        f"- **Last Synced:** `{today}` via `cloudcraft-runbooks`",
     ]
     return "\n".join(lines)
 

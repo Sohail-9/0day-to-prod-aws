@@ -38,5 +38,5 @@ Sole infrastructure owner across startup and AI production systems—specializin
 
 <!-- PORTFOLIO:START -->
 - **Public Original Repositories:** 36 (8 Cloud/DevOps focused) · **Total Stars:** 1
-- **Last Synced:** `2026-12-02` via `github-devops-ops`
+- **Last Synced:** `2026-12-03` via `cloudcraft-runbooks`
 <!-- PORTFOLIO:END -->

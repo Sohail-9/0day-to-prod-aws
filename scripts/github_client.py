@@ -34,7 +34,7 @@ def github_request(
     url = path if path.startswith("https://") else f"{API_BASE}{path}"
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "github-devops-ops/1.0",
+        "User-Agent": "cloudcraft-runbooks/1.0",
         "X-GitHub-Api-Version": "2022-11-28",
     }
     auth_token = token or get_token()

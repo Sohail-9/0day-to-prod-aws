@@ -1,4 +1,4 @@
-# github-devops-ops
+# cloudcraft-runbooks
 
 Automated **Cloud & DevOps Portfolio Operations** repository for [@Sohail-9](https://github.com/Sohail-9).
 
@@ -50,7 +50,7 @@ python3 scripts/update_profile.py --username Sohail-9
 
 ## GitHub Actions Setup
 
-1. Push this repository to GitHub (e.g., `Sohail-9/github-devops-ops`).
+1. Push this repository to GitHub (e.g., `Sohail-9/cloudcraft-runbooks`).
 2. Ensure **Workflow permissions** are set to **Read and write permissions** (`Settings -> Actions -> General`).
 3. *(Optional)* To automatically sync `PROFILE_README.md` into your `Sohail-9/Sohail-9` profile repository:
    - Create a fine-grained Personal Access Token (PAT) with `Contents: Read and write` on `Sohail-9/Sohail-9`.
