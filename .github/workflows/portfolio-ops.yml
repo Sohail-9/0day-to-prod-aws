@@ -66,10 +66,13 @@ jobs:
           git push
 
       - name: Sync PROFILE_README.md to Sohail-9/Sohail-9 (optional)
-        if: secrets.PROFILE_SYNC_TOKEN != ''
         env:
           SYNC_TOKEN: ${{ secrets.PROFILE_SYNC_TOKEN }}
         run: |
+          if [ -z "$SYNC_TOKEN" ]; then
+            echo "PROFILE_SYNC_TOKEN not set; skipping Sohail-9/Sohail-9 sync."
+            exit 0
+          fi
           git clone "https://x-access-token:${SYNC_TOKEN}@github.com/Sohail-9/Sohail-9.git" /tmp/profile-repo
           cp PROFILE_README.md /tmp/profile-repo/README.md
           cd /tmp/profile-repo
