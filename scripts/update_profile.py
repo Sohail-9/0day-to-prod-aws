@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import datetime as dt
 from pathlib import Path
 
 from github_client import fetch_user_repos, load_config
@@ -70,10 +69,8 @@ def build_portfolio_block(username: str, keywords: list[str]) -> str:
             for kw in keywords
         )
     ]
-    today = dt.date.today().isoformat()
     lines = [
         f"- **Public Original Repositories:** {len(repos)} ({len(devops_repos)} Cloud/DevOps focused) · **Total Stars:** {total_stars}",
-        f"- **Last Synced:** `{today}` via `cloudcraft-runbooks`",
     ]
     return "\n".join(lines)
 
