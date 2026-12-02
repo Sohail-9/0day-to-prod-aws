@@ -1,6 +1,7 @@
 {
   "username": "Sohail-9",
   "profile_repo": "Sohail-9/Sohail-9",
+  "notes_repo": "Sohail-9/cloudcraft-runbooks",
   "skip_probability": 0.15,
   "max_jitter_minutes": 45,
   "pin_count": 6,

@@ -26,7 +26,11 @@ def replace_section(content: str, marker: str, replacement: str) -> str:
     return f"{before}\n{replacement.strip()}\n{after}"
 
 
-def build_notes_block(notes_dir: Path = NOTES_DIR, limit: int = 5) -> str:
+def build_notes_block(
+    notes_dir: Path = NOTES_DIR,
+    limit: int = 5,
+    notes_repo: str = "Sohail-9/cloudcraft-runbooks",
+) -> str:
     """Format the latest published Cloud & DevOps notes as Markdown bullets."""
     items: list[tuple[str, str, str]] = []
     for path in sorted(notes_dir.rglob("*.md")):
@@ -45,7 +49,8 @@ def build_notes_block(notes_dir: Path = NOTES_DIR, limit: int = 5) -> str:
     lines = []
     for published, title, rel in items[:limit]:
         prefix = f"`{published}` — " if published else ""
-        lines.append(f"- {prefix}[{title}]({rel})")
+        url = f"https://github.com/{notes_repo}/blob/main/{rel}"
+        lines.append(f"- {prefix}[{title}]({url})")
     return "\n".join(lines)
 
 
@@ -77,7 +82,8 @@ def update_profile(username: str, profile_path: Path = PROFILE_PATH) -> None:
     """Refresh PROFILE_README.md dynamic sections in place."""
     config = load_config()
     text = profile_path.read_text(encoding="utf-8")
-    notes_md = build_notes_block()
+    notes_repo = config.get("notes_repo", f"{username}/cloudcraft-runbooks")
+    notes_md = build_notes_block(notes_repo=notes_repo)
     portfolio_md = build_portfolio_block(username, config.get("devops_keywords", []))
 
     updated = replace_section(text, "NOTES", notes_md)
