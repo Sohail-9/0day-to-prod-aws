@@ -1,8 +1,8 @@
 ---
 title: Automated Trivy Container and IaC Scanning in CI
 category: devsecops
+published: 2026-12-04
 ---
-
 # Automated Trivy Container and IaC Scanning in CI
 
 Embed security scanning into GitHub Actions so vulnerable base images and Terraform misconfigurations fail fast before deployment.

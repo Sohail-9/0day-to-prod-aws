@@ -4,6 +4,7 @@ Curated production runbooks, IaC patterns, and DevSecOps checklists.
 
 | Published | Category | Note |
 | :--- | :--- | :--- |
+| 2026-12-04 | `devsecops` | [Automated Trivy Container and IaC Scanning in CI](devsecops/trivy-iac-container-devsecops.md) |
 | 2026-12-03 | `kubernetes` | [Zero-Downtime AWS EKS Migration Checklist](kubernetes/eks-zero-downtime-migration.md) |
 | 2026-12-02 | `terraform` | [Modular Terraform Remote State and Locking Pattern](terraform/terraform-remote-state-locking.md) |
 | 2026-12-02 | `devsecops` | [Keyless AWS Authentication in GitHub Actions via OIDC](devsecops/github-actions-aws-oidc.md) |
