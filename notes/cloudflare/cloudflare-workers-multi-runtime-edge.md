@@ -1,8 +1,8 @@
 ---
 title: Cloudflare Workers Edge Routing for Multi-Runtime Origins
 category: cloudflare
+published: 2026-12-05
 ---
-
 # Cloudflare Workers Edge Routing for Multi-Runtime Origins
 
 Use a lightweight Cloudflare Worker as an edge router in front of AWS ECS/Fargate, AWS Lambda, and static S3/R2 origins.
