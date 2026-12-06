@@ -1,8 +1,8 @@
 ---
 title: EKS Golden Signals with Prometheus and Grafana
 category: observability
+published: 2026-12-06
 ---
-
 # EKS Golden Signals with Prometheus and Grafana
 
 Track the four golden signals (**Latency, Traffic, Errors, Saturation**) across Kubernetes workloads on AWS EKS.

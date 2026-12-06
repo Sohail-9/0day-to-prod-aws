@@ -4,6 +4,7 @@ Curated production runbooks, IaC patterns, and DevSecOps checklists.
 
 | Published | Category | Note |
 | :--- | :--- | :--- |
+| 2026-12-06 | `observability` | [EKS Golden Signals with Prometheus and Grafana](observability/prometheus-grafana-eks-golden-signals.md) |
 | 2026-12-05 | `cloudflare` | [Cloudflare Workers Edge Routing for Multi-Runtime Origins](cloudflare/cloudflare-workers-multi-runtime-edge.md) |
 | 2026-12-04 | `devsecops` | [Automated Trivy Container and IaC Scanning in CI](devsecops/trivy-iac-container-devsecops.md) |
 | 2026-12-03 | `kubernetes` | [Zero-Downtime AWS EKS Migration Checklist](kubernetes/eks-zero-downtime-migration.md) |
