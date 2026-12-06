@@ -1,8 +1,8 @@
 ---
 title: AWS Cost Governance and FinOps Guardrails
 category: aws
+published: 2026-12-06
 ---
-
 # AWS Cost Governance and FinOps Guardrails
 
 Practical cost-control levers for high-availability AWS startup and AI production environments.
