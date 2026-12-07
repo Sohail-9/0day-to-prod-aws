@@ -1,6 +1,6 @@
 # GitHub Portfolio Audit for @Sohail-9
 
-_Generated on 2026-12-07 across 67 active public repositories._
+_Generated on 2026-12-07 across 66 active public repositories._
 
 ## Top 6 Recommended Pinned Repositories
 
@@ -17,7 +17,7 @@ _Generated on 2026-12-07 across 67 active public repositories._
 
 ## Repository Hygiene Backlog
 
-Repositories with missing metadata or low Cloud/DevOps signal (67 total):
+Repositories with missing metadata or low Cloud/DevOps signal (66 total):
 
 | Repository | Score | Fork | Gaps |
 | :--- | :--- | :--- | :--- |
@@ -31,7 +31,6 @@ Repositories with missing metadata or low Cloud/DevOps signal (67 total):
 | [WeatherApp](https://github.com/Sohail-9/WeatherApp) | 45/100 | No | short description, missing topics, missing license, no Cloud/DevOps keywords in name/description/topics |
 | [aws-devops-zero-to-hero](https://github.com/Sohail-9/aws-devops-zero-to-hero) | 40/100 | Yes | forked repo (prefer original projects for pins), missing topics |
 | [project-based-learning](https://github.com/Sohail-9/project-based-learning) | 35/100 | Yes | forked repo (prefer original projects for pins), missing topics, no Cloud/DevOps keywords in name/description/topics |
-| [runtm](https://github.com/Sohail-9/runtm) | 35/100 | Yes | forked repo (prefer original projects for pins), missing topics |
 | [octaclaw-fe](https://github.com/Sohail-9/octaclaw-fe) | 35/100 | No | missing description, missing topics, no Cloud/DevOps keywords in name/description/topics |
 | [worldmonitor](https://github.com/Sohail-9/worldmonitor) | 35/100 | Yes | forked repo (prefer original projects for pins), missing topics |
 | [cal.com](https://github.com/Sohail-9/cal.com) | 35/100 | Yes | forked repo (prefer original projects for pins), missing topics |
@@ -41,3 +40,4 @@ Repositories with missing metadata or low Cloud/DevOps signal (67 total):
 | [screenpipe](https://github.com/Sohail-9/screenpipe) | 30/100 | Yes | forked repo (prefer original projects for pins), missing topics, no Cloud/DevOps keywords in name/description/topics |
 | [rea](https://github.com/Sohail-9/rea) | 30/100 | Yes | forked repo (prefer original projects for pins), missing topics, no Cloud/DevOps keywords in name/description/topics |
 | [brag](https://github.com/Sohail-9/brag) | 30/100 | Yes | forked repo (prefer original projects for pins), missing topics, no Cloud/DevOps keywords in name/description/topics |
+| [deepseek-harness](https://github.com/Sohail-9/deepseek-harness) | 30/100 | Yes | forked repo (prefer original projects for pins), missing topics, no Cloud/DevOps keywords in name/description/topics |

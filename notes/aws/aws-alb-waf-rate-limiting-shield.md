@@ -1,8 +1,8 @@
 ---
 title: AWS WAFv2 and ALB Rate-Based Rules for API Protection
 category: aws
+published: 2026-12-07
 ---
-
 # AWS WAFv2 and ALB Rate-Based Rules for API Protection
 
 Shield public Application Load Balancers from credential stuffing and burst traffic by attaching AWS WAFv2 rate-based rules with managed IP reputation lists.
