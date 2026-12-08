@@ -1,8 +1,8 @@
 ---
 title: EKS Karpenter NodePool Consolidation and Spot Fallback
 category: kubernetes
+published: 2026-12-08
 ---
-
 # EKS Karpenter NodePool Consolidation and Spot Fallback
 
 Right-size Amazon EKS compute automatically using Karpenter `NodePool` consolidation with multi-instance-family Spot capacity and On-Demand fallback.

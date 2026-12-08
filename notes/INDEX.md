@@ -4,6 +4,7 @@ Curated production runbooks, IaC patterns, and DevSecOps checklists.
 
 | Published | Category | Note |
 | :--- | :--- | :--- |
+| 2026-12-08 | `kubernetes` | [EKS Karpenter NodePool Consolidation and Spot Fallback](kubernetes/eks-karpenter-node-consolidation.md) |
 | 2026-12-07 | `aws` | [AWS WAFv2 and ALB Rate-Based Rules for API Protection](aws/aws-alb-waf-rate-limiting-shield.md) |
 | 2026-12-06 | `observability` | [EKS Golden Signals with Prometheus and Grafana](observability/prometheus-grafana-eks-golden-signals.md) |
 | 2026-12-06 | `aws` | [AWS Cost Governance and FinOps Guardrails](aws/aws-cost-governance-finops.md) |
