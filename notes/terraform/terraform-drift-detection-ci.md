@@ -1,8 +1,8 @@
 ---
 title: Scheduled Terraform Drift Detection in GitHub Actions
 category: terraform
+published: 2026-12-09
 ---
-
 # Scheduled Terraform Drift Detection in GitHub Actions
 
 Catch out-of-band AWS console changes early by running non-destructive `terraform plan -detailed-exitcode` checks on a daily schedule.
