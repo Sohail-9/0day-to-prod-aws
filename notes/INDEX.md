@@ -4,6 +4,7 @@ Curated production runbooks, IaC patterns, and DevSecOps checklists.
 
 | Published | Category | Note |
 | :--- | :--- | :--- |
+| 2026-12-10 | `devsecops` | [Zero-Downtime RDS Credential Rotation with AWS Secrets Manager](devsecops/aws-secrets-manager-rotation-lambda.md) |
 | 2026-12-09 | `terraform` | [Scheduled Terraform Drift Detection in GitHub Actions](terraform/terraform-drift-detection-ci.md) |
 | 2026-12-08 | `kubernetes` | [EKS Karpenter NodePool Consolidation and Spot Fallback](kubernetes/eks-karpenter-node-consolidation.md) |
 | 2026-12-07 | `aws` | [AWS WAFv2 and ALB Rate-Based Rules for API Protection](aws/aws-alb-waf-rate-limiting-shield.md) |

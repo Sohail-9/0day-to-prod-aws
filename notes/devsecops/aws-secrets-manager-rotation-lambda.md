@@ -1,8 +1,8 @@
 ---
 title: Zero-Downtime RDS Credential Rotation with AWS Secrets Manager
 category: devsecops
+published: 2026-12-10
 ---
-
 # Zero-Downtime RDS Credential Rotation with AWS Secrets Manager
 
 Eliminate static database passwords by enabling managed dual-user rotation in AWS Secrets Manager and teaching services to reload credentials on auth failure.
