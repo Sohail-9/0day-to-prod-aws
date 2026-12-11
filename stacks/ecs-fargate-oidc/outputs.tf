@@ -18,6 +18,11 @@ output "ecs_service_name" {
   value       = aws_ecs_service.app.name
 }
 
+output "alb_dns_name" {
+  description = "Public DNS name of the Application Load Balancer"
+  value       = aws_lb.main.dns_name
+}
+
 output "waf_web_acl_arn" {
   description = "WAFv2 Web ACL ARN (null when enable_waf is false)"
   value       = var.enable_waf ? aws_wafv2_web_acl.api[0].arn : null

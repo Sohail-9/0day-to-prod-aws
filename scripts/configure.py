@@ -79,23 +79,32 @@ def configure_stack(
         if item.is_file() and item.name != "deploy.yml.tmpl":
             shutil.copy2(item, output_dir / item.name)
 
-    tfvars_lines = [
-        f'project_name   = "{project}"',
-        f'aws_region     = "{region}"',
-        f'github_repo    = "{github_repo}"',
-        f'deploy_branch  = "{deploy_branch}"',
-        f"container_port = {container_port}",
-        f"cpu            = {cpu}",
-        f"memory         = {memory}",
-        f"desired_count  = {desired_count}",
-        f"enable_waf     = {'true' if enable_waf else 'false'}",
-        f"waf_rate_limit = {waf_rate_limit}",
-        "",
-        "# Fill in your target VPC networking before terraform apply:",
-        '# subnet_ids         = ["subnet-xxxx", "subnet-yyyy"]',
-        '# security_group_ids = ["sg-xxxx"]',
-        "# assign_public_ip   = false",
+    vars_text = (stack_dir / "variables.tf").read_text(encoding="utf-8") if (stack_dir / "variables.tf").is_file() else ""
+    declared_vars = set(re.findall(r'variable\s+"([^"]+)"', vars_text))
+
+    candidate_vars: list[tuple[str, str]] = [
+        ("project_name", f'project_name   = "{project}"'),
+        ("aws_region", f'aws_region     = "{region}"'),
+        ("github_repo", f'github_repo    = "{github_repo}"'),
+        ("deploy_branch", f'deploy_branch  = "{deploy_branch}"'),
+        ("container_port", f"container_port = {container_port}"),
+        ("cpu", f"cpu            = {cpu}"),
+        ("memory", f"memory         = {memory}"),
+        ("desired_count", f"desired_count  = {desired_count}"),
+        ("enable_waf", f"enable_waf     = {'true' if enable_waf else 'false'}"),
+        ("waf_rate_limit", f"waf_rate_limit = {waf_rate_limit}"),
     ]
+    tfvars_lines = [line for name, line in candidate_vars if not declared_vars or name in declared_vars]
+    if "vpc_id" in declared_vars:
+        tfvars_lines.extend(
+            [
+                "",
+                "# Optional: override default VPC networking before terraform apply:",
+                '# vpc_id             = "vpc-xxxx"',
+                '# subnet_ids         = ["subnet-xxxx", "subnet-yyyy"]',
+                '# security_group_ids = ["sg-xxxx"]',
+            ]
+        )
     (output_dir / "terraform.tfvars").write_text("\n".join(tfvars_lines) + "\n", encoding="utf-8")
 
     tmpl_path = stack_dir / "deploy.yml.tmpl"

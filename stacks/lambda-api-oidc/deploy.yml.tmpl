@@ -1,0 +1,36 @@
+name: Deploy {{PROJECT_NAME}} to AWS Lambda
+
+on:
+  push:
+    branches: [{{DEPLOY_BRANCH}}]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: {{AWS_REGION}}
+  LAMBDA_FUNCTION_NAME: {{PROJECT_NAME}}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Package and deploy Lambda function
+        run: |
+          zip -r function.zip . -x "*.git*" ".github/*" "*.tf*"
+          aws lambda update-function-code \
+            --function-name "$LAMBDA_FUNCTION_NAME" \
+            --zip-file fileb://function.zip \
+            --publish
+          aws lambda wait function-updated \
+            --function-name "$LAMBDA_FUNCTION_NAME"

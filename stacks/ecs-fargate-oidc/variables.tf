@@ -44,22 +44,34 @@ variable "desired_count" {
   default     = 2
 }
 
+variable "vpc_id" {
+  description = "VPC ID (leave empty to use the account default VPC)"
+  type        = string
+  default     = ""
+}
+
 variable "subnet_ids" {
-  description = "VPC subnet IDs for the ECS Fargate service"
+  description = "VPC subnet IDs for ALB and ECS tasks (leave empty to use default VPC subnets)"
   type        = list(string)
   default     = []
 }
 
 variable "security_group_ids" {
-  description = "VPC security group IDs for the ECS Fargate service"
+  description = "Optional custom security group IDs for ECS tasks"
   type        = list(string)
   default     = []
 }
 
+variable "health_check_path" {
+  description = "HTTP health check path for the ALB target group"
+  type        = string
+  default     = "/"
+}
+
 variable "assign_public_ip" {
-  description = "Assign public IP to Fargate tasks (true for public subnets, false for private)"
+  description = "Assign public IP to Fargate tasks (true for default/public subnets)"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "enable_waf" {

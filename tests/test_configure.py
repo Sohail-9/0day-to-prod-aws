@@ -15,9 +15,27 @@ from configure import configure_stack, list_stacks  # noqa: E402
 
 
 class TestStackConfigurator(unittest.TestCase):
-    def test_list_stacks_includes_ecs_fargate_oidc(self) -> None:
+    def test_list_stacks_includes_supported_stacks(self) -> None:
         stacks = list_stacks()
         self.assertIn("ecs-fargate-oidc", stacks)
+        self.assertIn("lambda-api-oidc", stacks)
+
+    def test_configure_lambda_stack_omits_ecs_only_vars(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "webhook-api"
+            dest = configure_stack(
+                stack="lambda-api-oidc",
+                project="webhook-api",
+                region="us-west-2",
+                github_repo="Sohail-9/webhook-api",
+                output_dir=out_dir,
+            )
+            tfvars = (dest / "terraform.tfvars").read_text(encoding="utf-8")
+            self.assertIn('project_name   = "webhook-api"', tfvars)
+            self.assertNotIn("container_port", tfvars)
+            self.assertNotIn("enable_waf", tfvars)
+            workflow = (dest / ".github" / "workflows" / "deploy.yml").read_text(encoding="utf-8")
+            self.assertIn("name: Deploy webhook-api to AWS Lambda", workflow)
 
     def test_configure_stack_generates_terraform_and_workflow(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

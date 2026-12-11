@@ -7,6 +7,15 @@ terraform {
       version = "~> 5.0"
     }
   }
+
+  # Optional: uncomment and fill in to store state in S3 with locking:
+  # backend "s3" {
+  #   bucket       = "your-tf-state-bucket"
+  #   key          = "0day-to-prod/ecs-fargate-oidc/terraform.tfstate"
+  #   region       = "us-east-1"
+  #   use_lockfile = true
+  #   encrypt      = true
+  # }
 }
 
 provider "aws" {
@@ -20,7 +29,65 @@ provider "aws" {
   }
 }
 
-data "aws_caller_identity" "current" {}
+# --- Networking (Default VPC fallback when custom IDs are omitted) ---
+
+data "aws_vpc" "default" {
+  count   = var.vpc_id == "" ? 1 : 0
+  default = true
+}
+
+data "aws_subnets" "default" {
+  count = length(var.subnet_ids) == 0 ? 1 : 0
+  filter {
+    name   = "vpc-id"
+    values = [local.vpc_id]
+  }
+}
+
+locals {
+  vpc_id     = var.vpc_id != "" ? var.vpc_id : data.aws_vpc.default[0].id
+  subnet_ids = length(var.subnet_ids) > 0 ? var.subnet_ids : data.aws_subnets.default[0].ids
+}
+
+resource "aws_security_group" "alb" {
+  name        = "${var.project_name}-alb-sg"
+  description = "Allow HTTP inbound traffic to ALB"
+  vpc_id      = local.vpc_id
+
+  ingress {
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
+resource "aws_security_group" "ecs_tasks" {
+  name        = "${var.project_name}-ecs-sg"
+  description = "Allow inbound traffic from ALB to ECS tasks"
+  vpc_id      = local.vpc_id
+
+  ingress {
+    from_port       = var.container_port
+    to_port         = var.container_port
+    protocol        = "tcp"
+    security_groups = [aws_security_group.alb.id]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
 
 # --- GitHub Actions Keyless OIDC ---
 
@@ -134,6 +201,44 @@ resource "aws_cloudwatch_log_group" "app" {
   retention_in_days = 30
 }
 
+# --- Application Load Balancer & Target Group ---
+
+resource "aws_lb" "main" {
+  name               = "${substr(var.project_name, 0, 28)}-alb"
+  internal           = false
+  load_balancer_type = "application"
+  security_groups    = [aws_security_group.alb.id]
+  subnets            = local.subnet_ids
+}
+
+resource "aws_lb_target_group" "app" {
+  name        = "${substr(var.project_name, 0, 29)}-tg"
+  port        = var.container_port
+  protocol    = "HTTP"
+  vpc_id      = local.vpc_id
+  target_type = "ip"
+
+  health_check {
+    path                = var.health_check_path
+    healthy_threshold   = 2
+    unhealthy_threshold = 3
+    timeout             = 5
+    interval            = 30
+    matcher             = "200-399"
+  }
+}
+
+resource "aws_lb_listener" "http" {
+  load_balancer_arn = aws_lb.main.arn
+  port              = 80
+  protocol          = "HTTP"
+
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.app.arn
+  }
+}
+
 # --- ECS Fargate Cluster, IAM & Service with Circuit Breaker ---
 
 resource "aws_ecs_cluster" "main" {
@@ -228,11 +333,19 @@ resource "aws_ecs_service" "app" {
     rollback = true
   }
 
+  load_balancer {
+    target_group_arn = aws_lb_target_group.app.arn
+    container_name   = var.project_name
+    container_port   = var.container_port
+  }
+
   network_configuration {
-    subnets          = var.subnet_ids
-    security_groups  = var.security_group_ids
+    subnets          = local.subnet_ids
+    security_groups  = length(var.security_group_ids) > 0 ? var.security_group_ids : [aws_security_group.ecs_tasks.id]
     assign_public_ip = var.assign_public_ip
   }
+
+  depends_on = [aws_lb_listener.http]
 
   lifecycle {
     ignore_changes = [task_definition]
@@ -279,3 +392,8 @@ resource "aws_wafv2_web_acl" "api" {
   }
 }
 
+resource "aws_wafv2_web_acl_association" "alb" {
+  count        = var.enable_waf ? 1 : 0
+  resource_arn = aws_lb.main.arn
+  web_acl_arn  = aws_wafv2_web_acl.api[0].arn
+}

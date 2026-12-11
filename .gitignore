@@ -2,4 +2,10 @@ __pycache__/
 *.pyc
 .DS_Store
 .env
+generated/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+.0day-config.json
 
