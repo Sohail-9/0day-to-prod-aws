@@ -4,6 +4,7 @@ Curated production runbooks, IaC patterns, and DevSecOps checklists.
 
 | Published | Category | Note |
 | :--- | :--- | :--- |
+| 2026-12-11 | `kubernetes` | [Migrating EKS Workloads from IRSA to EKS Pod Identity](kubernetes/eks-irsa-pod-identity-least-privilege.md) |
 | 2026-12-11 | `aws` | [VPC Flow Logs Triage with Amazon Athena Partition Projection](aws/aws-vpc-flow-logs-athena-triage.md) |
 | 2026-12-10 | `devsecops` | [Zero-Downtime RDS Credential Rotation with AWS Secrets Manager](devsecops/aws-secrets-manager-rotation-lambda.md) |
 | 2026-12-09 | `terraform` | [Scheduled Terraform Drift Detection in GitHub Actions](terraform/terraform-drift-detection-ci.md) |

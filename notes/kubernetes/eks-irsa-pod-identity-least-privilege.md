@@ -1,8 +1,8 @@
 ---
 title: Migrating EKS Workloads from IRSA to EKS Pod Identity
 category: kubernetes
+published: 2026-12-11
 ---
-
 # Migrating EKS Workloads from IRSA to EKS Pod Identity
 
 Simplify cross-cluster IAM role management on Amazon EKS by replacing per-cluster OIDC trust policies with EKS Pod Identity associations.
