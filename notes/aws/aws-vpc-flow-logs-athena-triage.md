@@ -1,8 +1,8 @@
 ---
 title: VPC Flow Logs Triage with Amazon Athena Partition Projection
 category: aws
+published: 2026-12-11
 ---
-
 # VPC Flow Logs Triage with Amazon Athena Partition Projection
 
 Query rejected packets and unexpected egress spikes across multi-AZ VPCs in seconds using Parquet VPC Flow Logs and Athena partition projection.
