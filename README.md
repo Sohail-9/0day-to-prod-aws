@@ -13,14 +13,36 @@ Browse the full index in [notes/INDEX.md](notes/INDEX.md):
 - **Terraform & AWS:** Remote state locking, ECS/Fargate deployment circuit breakers, FinOps cost guardrails
 - **Edge & Observability:** Cloudflare Workers multi-runtime routing, Prometheus/Grafana golden signals
 
+## AI-Guided Auto-Deploy (`stacks/`)
+
+Generate a ready-to-deploy AWS Terraform stack + keyless GitHub Actions OIDC workflow using an AI agent (see [AGENTS.md](AGENTS.md)) or the CLI directly:
+
+```bash
+# List available stacks
+python3 scripts/configure.py --list-stacks
+
+# Interactive human wizard
+python3 scripts/configure.py --interactive
+
+# Non-interactive / AI-agent mode
+python3 scripts/configure.py \
+  --stack ecs-fargate-oidc \
+  --project billing-api \
+  --region us-east-1 \
+  --github-repo Sohail-9/billing-api \
+  --output ./generated/billing-api
+```
+
 ## Repository Structure
 
 ```text
 .
+├── AGENTS.md        # Instructions for AI coding agents to configure & deploy stacks
 ├── config/          # Profile and repository audit configuration
 ├── notes/           # Published Cloud & DevOps runbooks and INDEX.md
 ├── reports/         # Repository metadata & documentation audit
-├── scripts/         # Utility scripts for docs indexing and repo metadata checks
+├── scripts/         # Stack configurator, docs indexer, and repo metadata checks
+├── stacks/          # Parameterized Terraform + GitHub Actions auto-deploy stacks
 └── tests/           # Unit tests
 ```
 
