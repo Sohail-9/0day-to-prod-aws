@@ -12,7 +12,7 @@ python3 scripts/configure.py \
   --stack lambda-api-oidc \
   --project webhook-api \
   --region us-east-1 \
-  --github-repo Sohail-9/webhook-api \
+  --github-repo your-org/webhook-api \
   --output ./generated/webhook-api
 ```
 

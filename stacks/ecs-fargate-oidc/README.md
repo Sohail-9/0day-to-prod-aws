@@ -13,7 +13,7 @@ python3 scripts/configure.py \
   --stack ecs-fargate-oidc \
   --project billing-api \
   --region us-east-1 \
-  --github-repo Sohail-9/billing-api \
+  --github-repo your-org/billing-api \
   --port 8080 \
   --output ./generated/billing-api
 ```

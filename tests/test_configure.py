@@ -27,7 +27,7 @@ class TestStackConfigurator(unittest.TestCase):
                 stack="lambda-api-oidc",
                 project="webhook-api",
                 region="us-west-2",
-                github_repo="Sohail-9/webhook-api",
+                github_repo="acme/webhook-api",
                 output_dir=out_dir,
             )
             tfvars = (dest / "terraform.tfvars").read_text(encoding="utf-8")
@@ -44,7 +44,7 @@ class TestStackConfigurator(unittest.TestCase):
                 stack="ecs-fargate-oidc",
                 project="billing-api",
                 region="eu-west-1",
-                github_repo="Sohail-9/billing-api",
+                github_repo="acme/billing-api",
                 output_dir=out_dir,
                 deploy_branch="production",
                 container_port=3000,
@@ -59,7 +59,7 @@ class TestStackConfigurator(unittest.TestCase):
             tfvars = (dest / "terraform.tfvars").read_text(encoding="utf-8")
             self.assertIn('project_name   = "billing-api"', tfvars)
             self.assertIn('aws_region     = "eu-west-1"', tfvars)
-            self.assertIn('github_repo    = "Sohail-9/billing-api"', tfvars)
+            self.assertIn('github_repo    = "acme/billing-api"', tfvars)
             self.assertIn("container_port = 3000", tfvars)
             self.assertIn("enable_waf     = false", tfvars)
 
@@ -83,7 +83,7 @@ class TestStackConfigurator(unittest.TestCase):
                     stack="nonexistent-stack",
                     project="billing-api",
                     region="us-east-1",
-                    github_repo="Sohail-9/billing-api",
+                    github_repo="acme/billing-api",
                     output_dir=out_dir,
                 )
             with self.assertRaises(ValueError):
@@ -91,7 +91,7 @@ class TestStackConfigurator(unittest.TestCase):
                     stack="ecs-fargate-oidc",
                     project="Invalid_Name",
                     region="us-east-1",
-                    github_repo="Sohail-9/billing-api",
+                    github_repo="acme/billing-api",
                     output_dir=out_dir,
                 )
             with self.assertRaises(ValueError):

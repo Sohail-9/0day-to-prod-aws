@@ -1,6 +1,6 @@
 # 0day-to-prod-aws
 
-Production AWS Terraform stacks, keyless GitHub Actions OIDC pipelines, and Cloud/DevOps runbooks by [@Sohail-9](https://github.com/Sohail-9).
+Production AWS Terraform stacks, keyless GitHub Actions OIDC pipelines, and Cloud/DevOps runbooks.
 
 ## Available Stacks
 
@@ -27,7 +27,7 @@ python3 scripts/configure.py \
   --stack ecs-fargate-oidc \
   --project billing-api \
   --region us-east-1 \
-  --github-repo Sohail-9/billing-api \
+  --github-repo your-org/billing-api \
   --output ./generated/billing-api
 ```
 
@@ -57,3 +57,11 @@ terraform fmt -check -recursive stacks/
 terraform -chdir=stacks/ecs-fargate-oidc init -backend=false && terraform -chdir=stacks/ecs-fargate-oidc validate
 terraform -chdir=stacks/lambda-api-oidc init -backend=false && terraform -chdir=stacks/lambda-api-oidc validate
 ```
+
+## Contributing
+
+Pull requests for new stacks, security improvements, and runbooks are welcome. CI automatically runs Python unit tests and `terraform fmt`/`validate` on all stacks.
+
+## License
+
+[MIT](LICENSE)
