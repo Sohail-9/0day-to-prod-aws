@@ -1,27 +1,25 @@
 # 0day-to-prod-aws
 
-Production **Cloud & DevOps Runbooks, IaC Patterns, and Security Checklists** by [@Sohail-9](https://github.com/Sohail-9).
+Production AWS Terraform stacks, keyless GitHub Actions OIDC pipelines, and Cloud/DevOps runbooks by [@Sohail-9](https://github.com/Sohail-9).
 
-Practical field notes from architecting and operating high-availability **AWS** (`EKS`, `ECS/Fargate`, `Lambda`, `VPC`, `IAM`), **Terraform**, **Cloudflare Workers**, and **DevSecOps** pipelines.
+## Available Stacks
 
-## Published Runbooks
+| Stack | Provisioned Resources | Source |
+| :--- | :--- | :--- |
+| `ecs-fargate-oidc` | GitHub OIDC IAM role, ECR (scan-on-push + lifecycle), ECS Fargate with deployment circuit breaker, ALB + target group, default VPC fallback, optional AWS WAFv2 rate limiting | [stacks/ecs-fargate-oidc](stacks/ecs-fargate-oidc) |
+| `lambda-api-oidc` | GitHub OIDC IAM role, Graviton2 (`arm64`) Lambda with day-0 bootstrap zip, CloudWatch Logs, API Gateway v2 HTTP API (`$default` stage) | [stacks/lambda-api-oidc](stacks/lambda-api-oidc) |
 
-Browse the full index in [notes/INDEX.md](notes/INDEX.md):
+## Quickstart
 
-- **Kubernetes / EKS:** Zero-downtime migrations, PodDisruptionBudgets, graceful draining, CoreDNS & ALB target group tuning
-- **DevSecOps:** Keyless GitHub Actions AWS OIDC federation, least-privilege IAM, Trivy container & IaC scanning
-- **Terraform & AWS:** Remote state locking, ECS/Fargate deployment circuit breakers, FinOps cost guardrails
-- **Edge & Observability:** Cloudflare Workers multi-runtime routing, Prometheus/Grafana golden signals
+### 1. Generate a Stack
 
-## AI-Guided Auto-Deploy (`stacks/`)
-
-Generate a ready-to-deploy AWS Terraform stack + keyless GitHub Actions OIDC workflow using an AI agent (see [AGENTS.md](AGENTS.md)) or the CLI directly:
+Run the configurator interactively, via CLI flags, or let any AI coding agent follow [AGENTS.md](AGENTS.md):
 
 ```bash
 # List available stacks
 python3 scripts/configure.py --list-stacks
 
-# Interactive human wizard
+# Interactive mode
 python3 scripts/configure.py --interactive
 
 # Non-interactive / AI-agent mode
@@ -33,25 +31,29 @@ python3 scripts/configure.py \
   --output ./generated/billing-api
 ```
 
-## Repository Structure
-
-```text
-.
-├── AGENTS.md        # Instructions for AI coding agents to configure & deploy stacks
-├── config/          # Profile and repository audit configuration
-├── notes/           # Published Cloud & DevOps runbooks and INDEX.md
-├── reports/         # Repository metadata & documentation audit
-├── scripts/         # Stack configurator, docs indexer, and repo metadata checks
-├── stacks/          # Parameterized Terraform + GitHub Actions auto-deploy stacks
-└── tests/           # Unit tests
-```
-
-## Local Utilities
+### 2. Deploy
 
 ```bash
-# Run unit tests
+cd generated/billing-api
+terraform init
+terraform plan
+terraform apply
+```
+
+Set `AWS_DEPLOY_ROLE_ARN` in your target GitHub repository secrets to the `github_deploy_role_arn` Terraform output. Subsequent pushes to your deploy branch trigger `.github/workflows/deploy.yml` via OIDC with no static AWS keys.
+
+## Runbooks
+
+Field notes and checklists for EKS, ECS/Fargate, Terraform, DevSecOps, and observability live in [notes/INDEX.md](notes/INDEX.md). Queued notes in [backlog/](backlog) are promoted automatically via [portfolio-ops.yml](.github/workflows/portfolio-ops.yml).
+
+## Verification
+
+```bash
+# Unit tests
 python3 -m unittest discover -s tests -v
 
-# Audit public repository metadata (descriptions, topics, licenses)
-python3 scripts/audit_repos.py --username Sohail-9
+# Terraform formatting & validation
+terraform fmt -check -recursive stacks/
+terraform -chdir=stacks/ecs-fargate-oidc init -backend=false && terraform -chdir=stacks/ecs-fargate-oidc validate
+terraform -chdir=stacks/lambda-api-oidc init -backend=false && terraform -chdir=stacks/lambda-api-oidc validate
 ```

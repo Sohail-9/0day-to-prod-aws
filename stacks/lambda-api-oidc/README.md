@@ -21,3 +21,4 @@ python3 scripts/configure.py \
 1. Run `terraform init && terraform plan && terraform apply`.
 2. Copy `github_deploy_role_arn` into your GitHub repository secret `AWS_DEPLOY_ROLE_ARN`.
 3. Push to your deploy branch to trigger `.github/workflows/deploy.yml`.
+

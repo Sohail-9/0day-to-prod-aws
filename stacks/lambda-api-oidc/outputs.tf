@@ -12,3 +12,4 @@ output "lambda_function_name" {
   description = "Deployed Lambda function name"
   value       = aws_lambda_function.api.function_name
 }
+

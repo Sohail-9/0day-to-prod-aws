@@ -37,3 +37,4 @@ variable "memory" {
   type        = number
   default     = 512
 }
+
