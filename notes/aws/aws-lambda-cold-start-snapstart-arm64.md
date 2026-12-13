@@ -1,8 +1,8 @@
 ---
 title: Reducing AWS Lambda Cold Starts with Graviton2 and Provisioned Concurrency
 category: aws
+published: 2026-12-13
 ---
-
 # Reducing AWS Lambda Cold Starts with Graviton2 and Provisioned Concurrency
 
 Cut p99 API latency and compute spend by running Lambda functions on `arm64` Graviton2 with targeted provisioned concurrency and lean deployment bundles.
