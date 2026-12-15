@@ -1,8 +1,8 @@
 ---
 title: Distributed Tracing on ECS Fargate with AWS Distro for OpenTelemetry
 category: observability
+published: 2026-12-15
 ---
-
 # Distributed Tracing on ECS Fargate with AWS Distro for OpenTelemetry
 
 Capture end-to-end request traces and custom metrics from ECS Fargate tasks without vendor lock-in by running the ADOT Collector as a task sidecar.

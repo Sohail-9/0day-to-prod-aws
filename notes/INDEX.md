@@ -4,6 +4,7 @@ Curated production runbooks, IaC patterns, and DevSecOps checklists.
 
 | Published | Category | Note |
 | :--- | :--- | :--- |
+| 2026-12-15 | `observability` | [Distributed Tracing on ECS Fargate with AWS Distro for OpenTelemetry](observability/opentelemetry-ecs-xray-tracing.md) |
 | 2026-12-13 | `aws` | [Reducing AWS Lambda Cold Starts with Graviton2 and Provisioned Concurrency](aws/aws-lambda-cold-start-snapstart-arm64.md) |
 | 2026-12-11 | `kubernetes` | [Migrating EKS Workloads from IRSA to EKS Pod Identity](kubernetes/eks-irsa-pod-identity-least-privilege.md) |
 | 2026-12-11 | `aws` | [VPC Flow Logs Triage with Amazon Athena Partition Projection](aws/aws-vpc-flow-logs-athena-triage.md) |
