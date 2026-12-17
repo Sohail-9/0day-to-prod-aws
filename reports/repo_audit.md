@@ -1,6 +1,6 @@
 # GitHub Portfolio Audit for @Sohail-9
 
-_Generated on 2026-12-16 across 68 active public repositories._
+_Generated on 2026-12-17 across 69 active public repositories._
 
 ## Top 6 Recommended Pinned Repositories
 
@@ -17,7 +17,7 @@ _Generated on 2026-12-16 across 68 active public repositories._
 
 ## Repository Hygiene Backlog
 
-Repositories with missing metadata or low Cloud/DevOps signal (68 total):
+Repositories with missing metadata or low Cloud/DevOps signal (69 total):
 
 | Repository | Score | Fork | Gaps |
 | :--- | :--- | :--- | :--- |
@@ -29,6 +29,7 @@ Repositories with missing metadata or low Cloud/DevOps signal (68 total):
 | [Sohail-9](https://github.com/Sohail-9/Sohail-9) | 45/100 | No | short description, missing topics, missing license, no Cloud/DevOps keywords in name/description/topics |
 | [Rust](https://github.com/Sohail-9/Rust) | 45/100 | No | short description, missing topics, missing license, no Cloud/DevOps keywords in name/description/topics |
 | [WeatherApp](https://github.com/Sohail-9/WeatherApp) | 45/100 | No | short description, missing topics, missing license, no Cloud/DevOps keywords in name/description/topics |
+| [cloud-at-scale](https://github.com/Sohail-9/cloud-at-scale) | 40/100 | No | missing description, missing topics |
 | [aws-devops-zero-to-hero](https://github.com/Sohail-9/aws-devops-zero-to-hero) | 40/100 | Yes | forked repo (prefer original projects for pins), missing topics |
 | [project-based-learning](https://github.com/Sohail-9/project-based-learning) | 35/100 | Yes | forked repo (prefer original projects for pins), missing topics, no Cloud/DevOps keywords in name/description/topics |
 | [data-at-scale](https://github.com/Sohail-9/data-at-scale) | 35/100 | No | missing description, missing topics, no Cloud/DevOps keywords in name/description/topics |
@@ -40,4 +41,3 @@ Repositories with missing metadata or low Cloud/DevOps signal (68 total):
 | [freefall](https://github.com/Sohail-9/freefall) | 30/100 | Yes | forked repo (prefer original projects for pins), missing topics, no Cloud/DevOps keywords in name/description/topics |
 | [data-analyst-toolkit](https://github.com/Sohail-9/data-analyst-toolkit) | 30/100 | Yes | forked repo (prefer original projects for pins), missing topics, no Cloud/DevOps keywords in name/description/topics |
 | [screenpipe](https://github.com/Sohail-9/screenpipe) | 30/100 | Yes | forked repo (prefer original projects for pins), missing topics, no Cloud/DevOps keywords in name/description/topics |
-| [rea](https://github.com/Sohail-9/rea) | 30/100 | Yes | forked repo (prefer original projects for pins), missing topics, no Cloud/DevOps keywords in name/description/topics |
