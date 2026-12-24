@@ -1,8 +1,8 @@
 ---
 title: Keyless CloudFormation Deployments with GitHub Actions OIDC
 category: aws
+published: 2026-12-24
 ---
-
 # Keyless CloudFormation Deployments with GitHub Actions OIDC
 
 Deploy AWS infrastructure natively with CloudFormation and GitHub Actions OIDC—no third-party IaC state servers or static IAM access keys required.
