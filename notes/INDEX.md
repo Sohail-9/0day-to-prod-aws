@@ -4,6 +4,7 @@ Curated production runbooks, IaC patterns, and DevSecOps checklists.
 
 | Published | Category | Note |
 | :--- | :--- | :--- |
+| 2026-12-25 | `devsecops` | [Envelope Encryption with AWS KMS Customer Managed Keys](devsecops/aws-kms-cmk-envelope-encryption.md) |
 | 2026-12-24 | `aws` | [Keyless CloudFormation Deployments with GitHub Actions OIDC](aws/cloudformation-oidc-stack-deploy.md) |
 | 2026-12-15 | `observability` | [Distributed Tracing on ECS Fargate with AWS Distro for OpenTelemetry](observability/opentelemetry-ecs-xray-tracing.md) |
 | 2026-12-13 | `aws` | [Reducing AWS Lambda Cold Starts with Graviton2 and Provisioned Concurrency](aws/aws-lambda-cold-start-snapstart-arm64.md) |

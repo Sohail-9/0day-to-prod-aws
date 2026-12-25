@@ -1,8 +1,8 @@
 ---
 title: Envelope Encryption with AWS KMS Customer Managed Keys
 category: devsecops
+published: 2026-12-25
 ---
-
 # Envelope Encryption with AWS KMS Customer Managed Keys
 
 Protect S3 buckets, EBS volumes, and Secrets Manager entries using dedicated Customer Managed Keys (CMKs) with automatic annual rotation and strict key policies.
