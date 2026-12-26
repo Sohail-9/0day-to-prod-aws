@@ -1,8 +1,8 @@
 ---
 title: Safe EKS Node Group Upgrades with PodDisruptionBudgets
 category: kubernetes
+published: 2026-12-26
 ---
-
 # Safe EKS Node Group Upgrades with PodDisruptionBudgets
 
 Prevent service outages during Amazon EKS AMI updates and Kubernetes minor version upgrades by pairing `PodDisruptionBudget` with `topologySpreadConstraints`.
