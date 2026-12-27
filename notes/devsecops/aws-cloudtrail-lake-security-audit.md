@@ -1,8 +1,8 @@
 ---
 title: Auditing IAM Privilege Escalation with AWS CloudTrail Lake
 category: devsecops
+published: 2026-12-27
 ---
-
 # Auditing IAM Privilege Escalation with AWS CloudTrail Lake
 
 Detect unexpected IAM policy attachments, inline role edits, and root account activity in seconds using CloudTrail Lake SQL queries.
