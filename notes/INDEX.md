@@ -4,6 +4,7 @@ Curated production runbooks, IaC patterns, and DevSecOps checklists.
 
 | Published | Category | Note |
 | :--- | :--- | :--- |
+| 2026-12-28 | `aws` | [Scaling ECS Fargate Workers on SQS Queue Backlog](aws/aws-ecs-autoscaling-sqs-backlog.md) |
 | 2026-12-27 | `devsecops` | [Auditing IAM Privilege Escalation with AWS CloudTrail Lake](devsecops/aws-cloudtrail-lake-security-audit.md) |
 | 2026-12-26 | `kubernetes` | [Safe EKS Node Group Upgrades with PodDisruptionBudgets](kubernetes/eks-pod-disruption-budgets-upgrades.md) |
 | 2026-12-25 | `devsecops` | [Envelope Encryption with AWS KMS Customer Managed Keys](devsecops/aws-kms-cmk-envelope-encryption.md) |

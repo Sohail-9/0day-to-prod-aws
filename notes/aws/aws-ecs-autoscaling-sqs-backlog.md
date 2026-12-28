@@ -1,8 +1,8 @@
 ---
 title: Scaling ECS Fargate Workers on SQS Queue Backlog
 category: aws
+published: 2026-12-28
 ---
-
 # Scaling ECS Fargate Workers on SQS Queue Backlog
 
 Scale asynchronous ECS Fargate consumer services smoothly based on SQS message age and queue depth instead of relying solely on CPU utilization.
