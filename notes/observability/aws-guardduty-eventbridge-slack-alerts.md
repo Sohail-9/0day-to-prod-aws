@@ -1,8 +1,8 @@
 ---
 title: Routing High-Severity AWS GuardDuty Findings via EventBridge
 category: observability
+published: 2026-12-29
 ---
-
 # Routing High-Severity AWS GuardDuty Findings via EventBridge
 
 Stream high-severity AWS GuardDuty threat detections (`severity >= 7.0`) directly to SNS, PagerDuty, or Slack within seconds using EventBridge rules.
