@@ -1,8 +1,8 @@
 ---
 title: Hardening GitHub Actions Workflows with SHA Pinning
 category: devsecops
+published: 2026-12-30
 ---
-
 # Hardening GitHub Actions Workflows with SHA Pinning
 
 Mitigate third-party GitHub Actions supply-chain compromises by pinning actions to full commit SHAs and enforcing minimal `GITHUB_TOKEN` permissions.
