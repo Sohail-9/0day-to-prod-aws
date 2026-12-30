@@ -65,22 +65,3 @@ jobs:
           git commit -m "$MSG"
           git push
 
-      - name: Sync PROFILE_README.md to Sohail-9/Sohail-9 (optional)
-        env:
-          SYNC_TOKEN: ${{ secrets.PROFILE_SYNC_TOKEN }}
-        run: |
-          if [ -z "$SYNC_TOKEN" ]; then
-            echo "PROFILE_SYNC_TOKEN not set; skipping Sohail-9/Sohail-9 sync."
-            exit 0
-          fi
-          git clone "https://x-access-token:${SYNC_TOKEN}@github.com/Sohail-9/Sohail-9.git" /tmp/profile-repo
-          cp PROFILE_README.md /tmp/profile-repo/README.md
-          cd /tmp/profile-repo
-          git config user.name "Sohail-9"
-          git config user.email "Sohail-9@users.noreply.github.com"
-          git add README.md
-          if ! git diff --cached --quiet; then
-            git commit -m "docs(profile): sync Cloud & DevOps portfolio README"
-            git push
-          fi
-
