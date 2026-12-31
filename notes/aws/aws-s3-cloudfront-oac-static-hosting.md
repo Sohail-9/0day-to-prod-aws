@@ -1,8 +1,8 @@
 ---
 title: Private S3 Static Hosting Behind CloudFront OAC
 category: aws
+published: 2026-12-31
 ---
-
 # Private S3 Static Hosting Behind CloudFront OAC
 
 Serve static web assets globally over HTTPS from a completely private S3 bucket using CloudFront Origin Access Control (OAC) and SigV4-signed origin requests.

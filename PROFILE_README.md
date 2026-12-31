@@ -28,11 +28,11 @@ Sole infrastructure owner across startup and AI production systems—specializin
 ### Recent Cloud & DevOps Runbooks
 
 <!-- NOTES:START -->
+- `2026-12-31` — [Private S3 Static Hosting Behind CloudFront OAC](https://github.com/Sohail-9/0day-to-prod-aws/blob/main/notes/aws/aws-s3-cloudfront-oac-static-hosting.md)
 - `2026-12-30` — [Hardening GitHub Actions Workflows with SHA Pinning](https://github.com/Sohail-9/0day-to-prod-aws/blob/main/notes/devsecops/github-actions-supply-chain-pinning.md)
 - `2026-12-29` — [Routing High-Severity AWS GuardDuty Findings via EventBridge](https://github.com/Sohail-9/0day-to-prod-aws/blob/main/notes/observability/aws-guardduty-eventbridge-slack-alerts.md)
 - `2026-12-28` — [Scaling ECS Fargate Workers on SQS Queue Backlog](https://github.com/Sohail-9/0day-to-prod-aws/blob/main/notes/aws/aws-ecs-autoscaling-sqs-backlog.md)
 - `2026-12-27` — [Auditing IAM Privilege Escalation with AWS CloudTrail Lake](https://github.com/Sohail-9/0day-to-prod-aws/blob/main/notes/devsecops/aws-cloudtrail-lake-security-audit.md)
-- `2026-12-26` — [Safe EKS Node Group Upgrades with PodDisruptionBudgets](https://github.com/Sohail-9/0day-to-prod-aws/blob/main/notes/kubernetes/eks-pod-disruption-budgets-upgrades.md)
 <!-- NOTES:END -->
 
 ---
